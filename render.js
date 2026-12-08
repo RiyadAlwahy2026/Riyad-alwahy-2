@@ -16,6 +16,11 @@ async function login() {
     const result = await auth.signInWithEmailAndPassword(email, password);
     const userDoc = await db.collection("users").doc(result.user.uid).get();
 
+console.log("UID:", result.user.uid);
+console.log("Project:", firebase.app().options.projectId);
+console.log("Document exists:", userDoc.exists);
+console.log("Document ID:", userDoc.id);
+
     if (!userDoc.exists) {
       await auth.signOut();
       message.textContent = "الحساب غير مسجل في النظام.";
