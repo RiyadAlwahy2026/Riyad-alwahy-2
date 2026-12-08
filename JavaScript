@@ -1,0 +1,126 @@
+
+const accounts = [
+  {
+    email: "admin@riyad.com",
+    password: "admin123",
+    name: "الإدارة",
+    role: "admin"
+  },
+  {
+    email: "girls@riyad.com",
+    password: "girls123",
+    name: "أستاذة البنات",
+    role: "girls"
+  },
+  {
+    email: "boys@riyad.com",
+    password: "boys123",
+    name: "أستاذ الذكور",
+    role: "boys"
+  }
+];
+
+const students = {
+  girls: [
+    {
+      name: "تلميذة تجريبية",
+      surname: "الأولى",
+      hizb: 5,
+      attendance: "حاضر",
+      note: "ممتازة"
+    }
+  ],
+  boys: [
+    {
+      name: "تلميذ تجريبي",
+      surname: "الأول",
+      hizb: 8,
+      attendance: "حاضر",
+      note: "جيد"
+    }
+  ]
+};
+
+let currentUser = null;
+
+const loginPage = document.getElementById("loginPage");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const studentsArea = document.getElementById("students");
+
+document.getElementById("loginBtn").addEventListener("click", login);
+document.getElementById("girlsBtn").addEventListener("click", () => showGroup("girls"));
+document.getElementById("boysBtn").addEventListener("click", () => showGroup("boys"));
+document.getElementById("logoutBtn").addEventListener("click", logout);
+
+function login() {
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const password = document.getElementById("password").value;
+
+  const user = accounts.find(account =>
+    account.email === email &&
+    account.password === password
+  );
+
+  if (!user) {
+    message.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة";
+    return;
+  }
+
+  currentUser = user;
+  loginPage.hidden = true;
+  dashboard.hidden = false;
+
+  document.getElementById("welcome").textContent =
+    "مرحبا بك " + user.name;
+
+  document.getElementById("sections").hidden =
+    user.role !== "admin";
+
+  studentsArea.innerHTML = "";
+
+  if (user.role === "admin") {
+    studentsArea.innerHTML =
+      "<h3>لوحة الإدارة</h3><p>اختر القسم للاطلاع على التلاميذ.</p>";
+  } else {
+    showGroup(user.role);
+  }
+}
+
+function showGroup(group) {
+  if (!currentUser) return;
+
+  if (currentUser.role !== "admin" &&
+      currentUser.role !== group) {
+    alert("ليس لديك الإذن للدخول إلى هذا القسم");
+    return;
+  }
+
+  const title = group === "girls" ? "قسم البنات" : "قسم الذكور";
+
+  let html = `<h3>${title}</h3>`;
+
+  students[group].forEach(student => {
+    html += `
+      <div class="student-card">
+        <h4>${student.name} ${student.surname}</h4>
+        <p>الأحزاب المحفوظة: ${student.hizb}</p>
+        <p>الحضور: ${student.attendance}</p>
+        <p>ملاحظة الأستاذ: ${student.note}</p>
+      </div>
+    `;
+  });
+
+  studentsArea.innerHTML = html;
+}
+
+function logout() {
+  currentUser = null;
+  dashboard.hidden = true;
+  loginPage.hidden = false;
+
+  document.getElementById("email").value = "";
+  document.getElementById("password").value = "";
+  message.textContent = "";
+  studentsArea.innerHTML = "";
+}
