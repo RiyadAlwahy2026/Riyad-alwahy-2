@@ -1,6 +1,6 @@
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAopcP5QqKFSfxct3TcghVEB6u--RS5olI",
+  apiKey: AIzaSyA1rfaCmeqULQG00ZMcSB3l5q3kVVPlCVs
   authDomain: "riyad-alwahy-2afc8.firebaseapp.com",
   projectId: "riyad-alwahy-2afc8",
   storageBucket: "riyad-alwahy-2afc8.firebasestorage.app",
