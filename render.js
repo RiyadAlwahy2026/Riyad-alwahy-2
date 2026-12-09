@@ -22,9 +22,11 @@ console.log("Document exists:", userDoc.exists);
 console.log("Document ID:", userDoc.id);
 
     if (!userDoc.exists) {
-      await auth.signOut();
-      message.textContent = "الحساب غير مسجل في النظام.";
-      return;
+  message.textContent =
+    "الحساب غير مسجل. UID: " + result.user.uid +
+    " | Project: " + firebase.app().options.projectId;
+  await auth.signOut();
+  return;
     }
 
     const data = userDoc.data();
